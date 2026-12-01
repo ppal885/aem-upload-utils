@@ -102,6 +102,12 @@ async function upload(damPath, chunks, extra = {}) {
         first.st && first.st.completedFiles === 1 && again.st && again.st.done && !again.st.failedFiles && row.success === true && !row.errorCount && row.skippedFiles === 1,
         `first=${first.st && first.st.completedFiles} again=${JSON.stringify(again.st || again.fin.body).slice(0, 120)} history=${JSON.stringify({ success: row.success, errors: row.errors, skipped: row.skippedFiles })}`);
 
+    // AEM at http://localhost:<port> when it listens on 127.0.0.1 only (AEM's quickstart, and this mock): Node 17+
+    // looks up localhost as ::1 first and was refused (ECONNREFUSED) while curl and the browser worked
+    const local = await upload(`content/dam/gaps-localhost-${RUN}`, [{ files: { 'lh/a.dita': '<topic id="a"/>' } }], { baseUrl: AEM.replace('127.0.0.1', 'localhost') });
+    record('an AEM at http://localhost that listens on 127.0.0.1 only is reached', local.st && local.st.completedFiles === 1 && !local.st.failedFiles,
+        JSON.stringify(local.st || local.fin.body).slice(0, 200));
+
     console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
     process.exit(results.every(Boolean) ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(1); });

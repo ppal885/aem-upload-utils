@@ -1,4 +1,9 @@
 const fs = require('fs');
+// Node 17+ returns "localhost" as ::1 (IPv6) first, and Node 18 does not fall back to 127.0.0.1. AEM's quickstart
+// listens on 127.0.0.1 only, so http://localhost:4502 was refused while curl and the browser worked. IPv4 first, for
+// the whole process: login check, uploads, Copy from AEM, Guides checks and package installs (server.js and the CLI
+// load this file before any request).
+require('dns').setDefaultResultOrder('ipv4first');
 const fsPromises = require('fs').promises;
 const path = require('path');
 const AemNames = require('./public/aem-names');
