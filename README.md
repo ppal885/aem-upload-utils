@@ -317,7 +317,7 @@ Add `--source server` when the original upload used a server path or the CLI ins
 
 ## Asset Upload Tips
 
-- **Local AEM (https://localhost:4502)**: If your local AEM uses HTTPS with a self-signed cert, set `AEM_ALLOW_SELF_SIGNED=1` in `.env` and restart the server. Run the app locally (`npm start`) so both the app and AEM are on the same machine.
+- **Local AEM (https://localhost:4502)**: If your local AEM uses HTTPS with a self-signed cert, set `AEM_ALLOW_SELF_SIGNED=1` in `.env` and restart the server. Run the app locally (`npm start`) so both the app and AEM are on the same machine. `http://localhost:4502` and `http://127.0.0.1:4502` both work: the app tries IPv4 first, because AEM's quickstart listens on 127.0.0.1 only and Node would otherwise try `::1` and be refused.
 - **App on VM, AEM on your machine**: Use your machine's IP (e.g. `http://192.168.1.100:4502`) instead of `localhost`, since `localhost` from the VM refers to the VM itself.
 - **Supported formats**: AEM accepts most file types (images, PDFs, DITA/XML, videos, etc.). The tool does not restrict file types; AEM handles validation.
 - **Folder structure**: The full directory hierarchy from your local folder is preserved in AEM DAM. If you upload `my-folder/images/photo.jpg` to `content/dam`, it creates `content/dam/my-folder/images/photo.jpg`.
